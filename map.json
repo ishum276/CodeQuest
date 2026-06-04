@@ -1,0 +1,19 @@
+{
+  "planets": [
+    {
+      "id": "dsa",
+      "label": "DSA",
+      "position": { "x": 0.25, "y": 0.35 },
+      "locked": false,
+      "monsters": [
+        {
+          "key": "dsa.two-sum",
+          "label": "Two Sum",
+          "position": { "x": 0.3, "y": 0.25 },
+          "locked": false,
+          "prerequisites": []
+        }
+      ]
+    }
+  ]
+}

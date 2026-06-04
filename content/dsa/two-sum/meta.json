@@ -1,0 +1,37 @@
+{
+  "key": "dsa.two-sum",
+  "concept": "Two Sum",
+  "pattern": "Hash map complement lookup",
+  "problem": {
+    "prompt": "Given a list of numbers and a target, find the two whose values sum to exactly the target. Return their indices.",
+    "inputShape": "array of numbers, target number",
+    "tests": [
+      { "input": { "nums": [2,7,11,15], "target": 9  }, "output": [0,1] },
+      { "input": { "nums": [3,2,4],     "target": 6  }, "output": [1,2] },
+      { "input": { "nums": [3,3],       "target": 6  }, "output": [0,1] }
+    ]
+  },
+  "insightLadder": [
+    {
+      "level": 1,
+      "title": "mechanic",
+      "text": "Two Sum isn't about finding a pair — it's about remembering complements. For each number, its partner is target minus itself. Store what you've seen in a hash map and every lookup is O(1)."
+    },
+    {
+      "level": 2,
+      "title": "why",
+      "text": "It's O(n) instead of O(n²) because each lookup is O(1). You traded memory for time — and that trade is the single most common move in all of DSA."
+    },
+    {
+      "level": 3,
+      "title": "trade-off",
+      "text": "If the array is already sorted, two pointers beats the hash map — no extra space, O(1) memory. Senior move: ask whether the input is sorted BEFORE you reach for a map."
+    },
+    {
+      "level": 4,
+      "title": "L4 reality",
+      "text": "At scale that hash map is memory you spend on every single request. If the input is huge and memory-bound, the O(n²) or the sort-then-two-pointer approach can be the RIGHT call. L4 thinking is knowing the optimal Big-O is not always the optimal choice."
+    }
+  ],
+  "codeTranslation": "function twoSum(nums, target) {\n  const seen = new Map();\n  for (let i = 0; i < nums.length; i++) {\n    const need = target - nums[i];\n    if (seen.has(need)) return [seen.get(need), i];\n    seen.set(nums[i], i);\n  }\n}"
+}
