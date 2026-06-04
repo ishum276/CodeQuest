@@ -3,17 +3,67 @@
     {
       "id": "dsa",
       "label": "DSA",
-      "position": { "x": 0.25, "y": 0.35 },
+      "accent": "#6ee7b7",
+      "position": { "x": 0.32, "y": 0.46 },
       "locked": false,
       "monsters": [
         {
           "key": "dsa.two-sum",
           "label": "Two Sum",
-          "position": { "x": 0.3, "y": 0.25 },
+          "tombName": "The Vault of Hidden Partners",
+          "nextTombHint": "The one who finds hidden partners learns that some windows of truth only stay open for a moment. Seek the Chamber of Moving Light.",
+          "tier": "foundational",
+          "position": { "x": 0.30, "y": 0.40 },
           "locked": false,
           "prerequisites": []
+        },
+        {
+          "key": "dsa.binary-search",
+          "label": "Binary Search",
+          "tombName": "The Archive of the Divided Path",
+          "nextTombHint": "The one who divides to conquer learns that the last word spoken is often the most important. Seek the Tower of Last Words.",
+          "tier": "foundational",
+          "position": { "x": 0.55, "y": 0.32 },
+          "locked": false,
+          "prerequisites": []
+        },
+        {
+          "key": "dsa.sliding-window",
+          "label": "Sliding Window",
+          "tombName": "The Chamber of Moving Light",
+          "nextTombHint": "The one who masters the moving window learns that some paths can only be walked in one direction. Seek the Archive of the Divided Path.",
+          "tier": "intermediate",
+          "position": { "x": 0.70, "y": 0.55 },
+          "locked": false,
+          "prerequisites": ["dsa.two-sum"]
+        },
+        {
+          "key": "dsa.graph-bfs",
+          "label": "Graph BFS",
+          "tombName": "The Labyrinth of First Steps",
+          "nextTombHint": "The one who remembers names learns that the shortest path between two points is rarely a straight line. Seek the Labyrinth of First Steps.",
+          "tier": "advanced",
+          "position": { "x": 0.48, "y": 0.70 },
+          "locked": false,
+          "prerequisites": ["dsa.sliding-window"]
         }
       ]
+    },
+    {
+      "id": "javascript",
+      "label": "JavaScript",
+      "accent": "#fbbf24",
+      "position": { "x": 0.72, "y": 0.28 },
+      "locked": true,
+      "monsters": []
+    },
+    {
+      "id": "system-design",
+      "label": "System Design",
+      "accent": "#818cf8",
+      "position": { "x": 0.78, "y": 0.74 },
+      "locked": true,
+      "monsters": []
     }
   ]
 }

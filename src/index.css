@@ -14,10 +14,91 @@ html, body, #root {
 * { box-sizing: border-box; }
 
 ::-webkit-scrollbar { width: 5px; }
-::-webkit-scrollbar-track { background: #0f172a; }
-::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+::-webkit-scrollbar-track { background: #0f0b08; }
+::-webkit-scrollbar-thumb { background: #3a2c1e; border-radius: 3px; }
 
+/* ── Narrative voice: tomb stories, hints, loot, planet narration ──────────── */
 .story-text {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Crimson Text', Georgia, 'Times New Roman', serif;
+  font-size: 18px;
   line-height: 1.8;
+  letter-spacing: 0.01em;
+}
+
+/* ── Concept names (revealed only inside a tomb) — Roman, authoritative ─────── */
+.concept-name {
+  font-family: 'Cinzel', Georgia, serif;
+  letter-spacing: 0.06em;
+}
+
+/* ── UI labels — carved-into-stone feel ─────────────────────────────────────── */
+.ui-label {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+/* ── Code editor — monospace, a touch larger and looser ─────────────────────── */
+.code-surface {
+  font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* ── Atmosphere animations ──────────────────────────────────────────────────── */
+@keyframes torch-flicker {
+  0%   { opacity: 0.85; transform: translateX(-50%) scaleY(1.00) translateY(0); }
+  20%  { opacity: 1.00; transform: translateX(-50%) scaleY(1.06) translateY(-1px); }
+  40%  { opacity: 0.80; transform: translateX(-50%) scaleY(0.96) translateY(1px); }
+  55%  { opacity: 0.95; transform: translateX(-50%) scaleY(1.04) translateY(0); }
+  70%  { opacity: 0.78; transform: translateX(-50%) scaleY(0.98) translateY(1px); }
+  85%  { opacity: 1.00; transform: translateX(-50%) scaleY(1.05) translateY(-1px); }
+  100% { opacity: 0.85; transform: translateX(-50%) scaleY(1.00) translateY(0); }
+}
+.torch-flame { animation: torch-flicker 0.66s steps(2, end) infinite; transform-origin: bottom center; }
+
+@keyframes torch-glow {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50%      { opacity: 0.8;  transform: scale(1.08); }
+}
+.torch-glow { animation: torch-glow 2.4s ease-in-out infinite; }
+
+@keyframes vine-sway {
+  0%, 100% { transform: rotate(0deg); }
+  50%      { transform: rotate(1.4deg); }
+}
+.vine-sway { animation: vine-sway 8s ease-in-out infinite; transform-origin: top left; }
+
+@keyframes dust-rise {
+  0%   { opacity: 0; transform: translateY(0) scale(1); }
+  20%  { opacity: 0.9; }
+  100% { opacity: 0; transform: translateY(-40px) scale(0.6); }
+}
+
+@keyframes firefly-drift {
+  0%   { transform: translate(0, 0); opacity: 0.2; }
+  25%  { opacity: 0.9; }
+  50%  { transform: translate(30px, -22px); opacity: 0.6; }
+  75%  { opacity: 0.9; }
+  100% { transform: translate(0, 0); opacity: 0.2; }
+}
+
+@keyframes screen-shake {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-9px); }
+  30% { transform: translateX(8px); }
+  45% { transform: translateX(-6px); }
+  60% { transform: translateX(5px); }
+  75% { transform: translateX(-3px); }
+  90% { transform: translateX(2px); }
+}
+.screen-shake { animation: screen-shake 0.42s cubic-bezier(.36,.07,.19,.97) both; }
+
+@keyframes walk-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(0.5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .torch-flame, .torch-glow, .vine-sway, .screen-shake { animation: none !important; }
 }

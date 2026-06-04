@@ -5,11 +5,28 @@
   "problem": {
     "prompt": "Given a list of numbers and a target, find the two whose values sum to exactly the target. Return their indices.",
     "inputShape": "array of numbers, target number",
+    "functionName": "twoSum",
+    "functionArgs": ["nums", "target"],
+    "starterCode": "function twoSum(nums, target) {\n  // your code\n}\n",
+    "examples": [
+      { "input": { "nums": [2,7,11,15], "target": 9 }, "output": [0,1] },
+      { "input": { "nums": [3,2,4],     "target": 6 }, "output": [1,2] },
+      { "input": { "nums": [3,3],       "target": 6 }, "output": [0,1] }
+    ],
     "tests": [
       { "input": { "nums": [2,7,11,15], "target": 9  }, "output": [0,1] },
       { "input": { "nums": [3,2,4],     "target": 6  }, "output": [1,2] },
-      { "input": { "nums": [3,3],       "target": 6  }, "output": [0,1] }
-    ]
+      { "input": { "nums": [3,3],       "target": 6  }, "output": [0,1] },
+      { "input": { "nums": [5,1,9,3,8], "target": 11 }, "output": [3,4] }
+    ],
+    "perfTest": {
+      "build": {
+        "nums":   { "type": "range", "n": 100000 },
+        "target": 199997
+      },
+      "output": [99998, 99999],
+      "timeoutMs": 1000
+    }
   },
   "insightLadder": [
     {
@@ -33,5 +50,14 @@
       "text": "At scale that hash map is memory you spend on every single request. If the input is huge and memory-bound, the O(n²) or the sort-then-two-pointer approach can be the RIGHT call. L4 thinking is knowing the optimal Big-O is not always the optimal choice."
     }
   ],
-  "codeTranslation": "function twoSum(nums, target) {\n  const seen = new Map();\n  for (let i = 0; i < nums.length; i++) {\n    const need = target - nums[i];\n    if (seen.has(need)) return [seen.get(need), i];\n    seen.set(nums[i], i);\n  }\n}"
+  "codeTranslation": "function twoSum(nums, target) {\n  const seen = new Map();\n  for (let i = 0; i < nums.length; i++) {\n    const need = target - nums[i];\n    if (seen.has(need)) return [seen.get(need), i];\n    seen.set(nums[i], i);\n  }\n}",
+  "tomb": {
+    "placeholder": true,
+    "title": "The Cartographer's Vault",
+    "story": [
+      "This tomb belonged to the Pairwrights — a guild who believed every truth in the world had a hidden partner, and that nothing could be understood alone.",
+      "They sealed their final map behind a lock that opens only for someone who can find the two pieces that complete each other. Brute force will exhaust you long before the door yields. There is a better way, and the ruins will whisper it if you struggle.",
+      "Find the pair. Open the vault."
+    ]
+  }
 }

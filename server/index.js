@@ -3,7 +3,7 @@ import cors from 'cors'
 import { join, dirname } from 'path'
 import { fileURLToPath } from 'url'
 import { readFile, writeFile } from 'fs/promises'
-import { loadMap, loadMeta, loadStory, listSins } from './content.js'
+import { loadMap, loadMeta, loadStory, listSins, loadPlanet } from './content.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT      = join(__dirname, '..')
@@ -22,6 +22,15 @@ app.get('/map', async (_req, res) => {
     res.json(await loadMap())
   } catch (e) {
     res.status(500).json({ error: e.message })
+  }
+})
+
+// GET /planet/dsa — the planet soul (aesthetic, narration, keyed assets)
+app.get('/planet/:planetId', async (req, res) => {
+  try {
+    res.json(await loadPlanet(req.params.planetId))
+  } catch (e) {
+    res.status(404).json({ error: e.message })
   }
 })
 

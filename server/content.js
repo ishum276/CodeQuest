@@ -20,6 +20,11 @@ export async function loadMeta(key) {
   return JSON.parse(await readFile(join(keyToDir(key), 'meta.json'), 'utf-8'))
 }
 
+// content/<planetId>/planet.json — the planet "soul" + keyed asset references
+export async function loadPlanet(planetId) {
+  return JSON.parse(await readFile(join(CONTENT_DIR, planetId, 'planet.json'), 'utf-8'))
+}
+
 export async function listSins(key) {
   const files = await readdir(keyToDir(key))
   return files.filter(f => f.endsWith('.md')).map(f => f.slice(0, -3))

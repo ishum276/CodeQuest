@@ -1,0 +1,20 @@
+{
+  "planetId": "dsa",
+  "label": "DSA",
+  "accent": "#6ee7b7",
+  "placeholder": true,
+  "soul": {
+    "aesthetic": "ancient jungle ruins, half-buried, overgrown, reclaimed by green",
+    "narration": [
+      "The ship settles into the canopy and the engines go quiet. Below you, stone the colour of old bone breaks through a sea of leaves — temples, stairways, archways, all of it swallowed by jungle.",
+      "They called themselves nothing you could pronounce. Before they vanished, they did a strange thing: they took everything they knew — every hard-won truth about how to think — and they hid it inside puzzles. Not books. Puzzles. They believed a truth you are told is forgotten, but a truth you discover is yours forever.",
+      "So they built guardians. Each one holds a single idea, and each one will only fall to the person who works out the idea for themselves. Wake them, and the ruins remember. This is where you begin."
+    ],
+    "ambientNotes": "drifting pollen, swaying vines, shafts of light through the canopy, distant birdcall"
+  },
+  "assets": {
+    "galaxyNode": "/planets/dsa/galaxy-node.png",
+    "scene": "/planets/dsa/scene.webp",
+    "ambient": ["/planets/dsa/ambient/vines.png", "/planets/dsa/ambient/dust.png"]
+  }
+}
